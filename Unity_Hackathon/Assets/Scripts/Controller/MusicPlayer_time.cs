@@ -53,7 +53,7 @@ public class MusicPlayer_time : MonoBehaviour
         if (string.IsNullOrEmpty(yStr)) return;
         if (!float.TryParse(yStr, out float yNorm)) return;
 
-        yNorm = Mathf.Clamp01(1-yNorm);
+        yNorm = 1f - Mathf.Clamp01(yNorm);
 
         int noteIndex = Mathf.FloorToInt(yNorm * 6);
         noteIndex = Mathf.Clamp(noteIndex, 0, 5);
