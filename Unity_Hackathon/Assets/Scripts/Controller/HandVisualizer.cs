@@ -40,11 +40,9 @@ public class HandVisualizer : MonoBehaviour
 
 			// 目標位置更新
             targetPosition = new Vector3(fixedX, mappedY_reversed, transform.position.z);
-            transform.position = Vector3.Lerp(
-                transform.position,
-                targetPosition,
-                Time.deltaTime * lerpSpeed
-            );
+			transform.position = targetPosition;
+
+
 
         }
     }

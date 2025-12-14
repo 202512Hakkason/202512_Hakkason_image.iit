@@ -16,9 +16,9 @@ public static class YTranslater
 	public static float ToMappedYReversed(float yNorm)
 	{
         // -0.5to1.5が前提として、それ以外はクランプ
-		float clampedY = Mathf.Clamp(yNorm, -0.5f, 1.5f);
+		float clampedY = Mathf.Clamp(yNorm, 0f, 1.3f);
         // 0to1 にマッピング
-		float normalizedY = Mathf.InverseLerp(-0.5f, 1.5f, clampedY);
+		float normalizedY = Mathf.InverseLerp(0f, 1.3f, clampedY);
         // -6to6にマッピング
         // 壁の大きさが12なので
 		float mappedY = Mathf.Lerp(worldYRange.x, worldYRange.y, normalizedY);
