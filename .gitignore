@@ -1,6 +1,32 @@
 # .gitignore
 
 # ------------------
+# OS固有の不要ファイル (Mac & Windows)
+# ------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------
+# エディタ・IDE設定 (VS Codeなど)
+# ------------------
+# VS Code (個人の設定やパスが含まれるため共有しない)
+.vscode/
+!.vscode/extensions.json # (例外) 推奨拡張機能リストは共有しても良い
+*.code-workspace
+
+# Visual Studio (Unityが自動生成するもの)
+.vs/
+
+# ------------------
 # Unity用の設定
 # ------------------
 [Ll]ibrary/
@@ -9,17 +35,43 @@
 [Bb]uild/
 [Bb]uilds/
 [Ll]ogs/
-.vscode/
 [Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# 自動生成されるプロジェクトファイル
 *.csproj
+*.unityproj
 *.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
 
 # ------------------
 # Python用の設定
 # ------------------
+# コンパイル済みファイル
 __pycache__/
 *.py[cod]
-venv/
-.python/venv/
-.venv/
+*$py.class
+
+# 仮想環境 (どの階層にあっても無視)
+**/venv/
+**/.venv/
+env/
+ENV/
+
+# 環境変数ファイル (パスワードなどが含まれるため絶対無視！)
 .env
+
+# PyInstaller (exe化ツール) の生成物
+*.spec
+dist/
+build/
