@@ -33,7 +33,7 @@ def main():
             break
         frame_count += 1
         # 10フレームごとに骨格推定・UDP送信
-        if frame_count % 10 == 0:
+        if frame_count % 2 == 0:
             result_frame, landmarks = estimate_pose_and_landmarks(frame)
             if len(landmarks) > 16:
                 wrist_y = landmarks[16][1]
