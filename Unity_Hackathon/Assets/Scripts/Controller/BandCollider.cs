@@ -3,25 +3,25 @@ using UnityEngine;
 
 public class BandCollider : MonoBehaviour
 {
-    [Header("‚±‚ÌƒRƒ‰ƒCƒ_[‚ª•\‚·‘w‚ÌƒCƒ“ƒfƒbƒNƒX")]
-    // ‚±‚ÌƒRƒ‰ƒCƒ_[‚ª•\‚·‘w‚ÌƒCƒ“ƒfƒbƒNƒX (0, 1, 2, ...)
+    [Header("a")]
+    // ï¿½ï¿½ï¿½ÌƒRï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½\ï¿½ï¿½ï¿½wï¿½ÌƒCï¿½ï¿½ï¿½fï¿½bï¿½Nï¿½X (0, 1, 2, ...)
     public int bandIndex = 0;
 
-    [Header("Quad‚Ì§ŒäƒXƒNƒŠƒvƒg‚Ö‚ÌQÆ")]
-    // BandFlashController‚ğQÆ‚µ‚ÄA‚±‚ÌƒRƒ‰ƒCƒ_[‚ªu³‰ğv‚©‚Ç‚¤‚©‚ğ”»’è‚·‚é
+    [Header("b")]
+    // BandFlashControllerï¿½ï¿½ï¿½Qï¿½Æ‚ï¿½ï¿½ÄAï¿½ï¿½ï¿½ÌƒRï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½uï¿½ï¿½ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½ï¿½ğ”»’è‚·ï¿½ï¿½
     public BandFlashController bandController;
 
     void Start()
     {
-        // ”O‚Ì‚½‚ßƒRƒ‰ƒCƒ_[‚ªƒgƒŠƒK[İ’è‚³‚ê‚Ä‚¢‚é‚±‚Æ‚ğŠm”F
+        // ï¿½Oï¿½Ì‚ï¿½ï¿½ßƒRï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½gï¿½ï¿½ï¿½Kï¿½[ï¿½İ’è‚³ï¿½ï¿½Ä‚ï¿½ï¿½é‚±ï¿½Æ‚ï¿½ï¿½mï¿½F
         Collider col = GetComponent<Collider>();
         if (col != null && !col.isTrigger)
         {
             col.isTrigger = true;
-            Debug.LogWarning($"BandCollider ({gameObject.name}) ‚ÌƒRƒ‰ƒCƒ_[‚ªTrigger‚Éİ’è‚³‚ê‚Ä‚¢‚È‚©‚Á‚½‚Ì‚Åİ’è‚µ‚Ü‚µ‚½B");
+            Debug.LogWarning($"BandCollider ({gameObject.name}) ï¿½c");
         }
 
-        // Renderer‚ğ–³Œø‚É‚µ‚ÄŒ©‚¦‚È‚¢‚æ‚¤‚É‚·‚é
+        // Rendererï¿½ğ–³Œï¿½ï¿½É‚ï¿½ï¿½ÄŒï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É‚ï¿½ï¿½ï¿½
         Renderer renderer = GetComponent<Renderer>();
         if (renderer != null)
         {
