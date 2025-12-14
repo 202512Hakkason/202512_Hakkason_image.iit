@@ -1,20 +1,21 @@
-// CubeFeedback.cs (ƒ}ƒeƒŠƒAƒ‹’u‚«Š·‚¦ƒo[ƒWƒ‡ƒ“)
+// CubeFeedback.cs (ï¿½}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½uï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½oï¿½[ï¿½Wï¿½ï¿½ï¿½ï¿½)
 using UnityEngine;
 
 [RequireComponent(typeof(AudioSource))]
 public class CubeFeedback : MonoBehaviour
 {
-    [Header("‹ŠoƒtƒB[ƒhƒoƒbƒN")]
-    // š ³‰ğ‚ÉØ‚è‘Ö‚¦‚éƒ}ƒeƒŠƒAƒ‹ (Inspector‚Åİ’è)
+    [Header("")]
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½ï¿½}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ (Inspectorï¿½Åİ’ï¿½)
     public Material correctMaterial;
 
-    [Header("ƒ}ƒeƒŠƒAƒ‹İ’è")]
-    // š •s³‰ğ‚É–ß‚·Œ³‚Ìƒ}ƒeƒŠƒAƒ‹ (Inspector‚Åİ’è)
+    [Header("")]
+    // ï¿½ï¿½ ï¿½sï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É–ß‚ï¿½ï¿½ï¿½ï¿½Ìƒ}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ (Inspectorï¿½Åİ’ï¿½)
     public Material defaultMaterial;
 
     private Renderer cubeRenderer;
+    private GameManager gameManager;
 
-    // ’®ŠoƒtƒB[ƒhƒoƒbƒN
+    // ï¿½ï¿½ï¿½oï¿½tï¿½Bï¿½[ï¿½hï¿½oï¿½bï¿½N
     private AudioSource audioSource;
     public AudioClip[] scaleClips;
 
@@ -24,21 +25,27 @@ public class CubeFeedback : MonoBehaviour
 
         if (cubeRenderer == null || defaultMaterial == null)
         {
-            Debug.LogError("RendererƒRƒ“ƒ|[ƒlƒ“ƒgA‚Ü‚½‚ÍDefault Material‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
+            Debug.LogError("Rendere");
             enabled = false;
             return;
         }
 
         audioSource = GetComponent<AudioSource>();
 
-        // Cube©‘Ì‚ÉRigidbody‚ÆCollider‚ª•K—v‚È‚±‚Æ‚ğŠm”F
-        if (GetComponent<Rigidbody>() == null)
+        gameManager = FindObjectOfType<GameManager>();
+        if (gameManager == null)
         {
-            Debug.LogError("Cube‚É‚ÍÕ“Ë”»’è‚Ì‚½‚ß‚ÉRigidbody‚ª•K—v‚Å‚·B");
+            Debug.LogError("GameManagerãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚ã‚¹ã‚³ã‚¢æ©Ÿèƒ½ãŒå‹•ä½œã—ã¾ã›ã‚“ã€‚");
         }
 
-        // ŠJnACube‚ÌRenderer‚ÉdefaultMaterial‚ªİ’è‚³‚ê‚Ä‚¢‚é‚±‚Æ‚ğŠm”F/İ’è
-        // (sharedMaterial‚Ì”äŠr‘O‚ÉAmaterial‚ğ‰Šú‰»)
+        // Cubeï¿½ï¿½ï¿½Ì‚ï¿½Rigidbodyï¿½ï¿½Colliderï¿½ï¿½ï¿½Kï¿½vï¿½È‚ï¿½ï¿½Æ‚ï¿½ï¿½mï¿½F
+        if (GetComponent<Rigidbody>() == null)
+        {
+            Debug.LogError("C");
+        }
+
+        // ï¿½Jï¿½nï¿½ï¿½ï¿½ACubeï¿½ï¿½Rendererï¿½ï¿½defaultMaterialï¿½ï¿½ï¿½İ’è‚³ï¿½ï¿½Ä‚ï¿½ï¿½é‚±ï¿½Æ‚ï¿½ï¿½mï¿½F/ï¿½İ’ï¿½
+        // (sharedMaterialï¿½Ì”ï¿½rï¿½Oï¿½ÉAmaterialï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)
         if (cubeRenderer.sharedMaterial != defaultMaterial)
         {
             cubeRenderer.material = defaultMaterial;
@@ -46,7 +53,7 @@ public class CubeFeedback : MonoBehaviour
     }
 
     // ----------------------------------------------------
-    // Cube‚ªƒRƒ‰ƒCƒ_[‚É“ü‚Á‚½‚Æ‚« (‰¹‚Ì§Œä‚Ì‚İ)
+    // Cubeï¿½ï¿½ï¿½Rï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½É“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ‚ï¿½ (ï¿½ï¿½ï¿½Ìï¿½ï¿½ï¿½Ì‚ï¿½)
     // ----------------------------------------------------
     void OnTriggerEnter(Collider other)
     {
@@ -55,10 +62,10 @@ public class CubeFeedback : MonoBehaviour
         {
             int enteredBandIndex = bandCol.bandIndex;
 
-            // ‰¹‚ÌÄ¶i‘w‚É“ü‚Á‚½‚ç‰¹‚ğo‚·j
+            // ï¿½ï¿½ï¿½ÌÄï¿½ï¿½iï¿½wï¿½É“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ç‰¹ï¿½ï¿½ï¿½oï¿½ï¿½ï¿½j
             if (audioSource != null && scaleClips != null && enteredBandIndex < scaleClips.Length)
             {
-                // Šù‚É•Ê‚Ì‰¹‚ªÄ¶’†‚Å‚È‚¢ê‡‚Ì‚İÄ¶
+                // ï¿½ï¿½ï¿½É•Ê‚Ì‰ï¿½ï¿½ï¿½ï¿½Äï¿½ï¿½ï¿½ï¿½Å‚È‚ï¿½ï¿½ê‡ï¿½Ì‚İÄï¿½
                 if (!audioSource.isPlaying)
                 {
                     AudioClip clip = scaleClips[enteredBandIndex];
@@ -73,7 +80,7 @@ public class CubeFeedback : MonoBehaviour
     }
 
     // ----------------------------------------------------
-    // Cube‚ªƒRƒ‰ƒCƒ_[‚Ì’†‚É‚¢‚éŠÔA–ˆƒtƒŒ[ƒ€Às (F‚ÌŒp‘±”»’è—p)
+    // Cubeï¿½ï¿½ï¿½Rï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½Ì’ï¿½ï¿½É‚ï¿½ï¿½ï¿½ÔAï¿½ï¿½ï¿½tï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½s (ï¿½Fï¿½ÌŒpï¿½ï¿½ï¿½ï¿½ï¿½ï¿½p)
     // ----------------------------------------------------
     void OnTriggerStay(Collider other)
     {
@@ -82,22 +89,30 @@ public class CubeFeedback : MonoBehaviour
         {
             int enteredBandIndex = bandCol.bandIndex;
 
-            // ³‰ğ‚Ì‘w‚ÌƒCƒ“ƒfƒbƒNƒX‚ğƒŠƒAƒ‹ƒ^ƒCƒ€‚Åæ“¾
+            // ï¿½ï¿½ï¿½ï¿½ï¿½Ì‘wï¿½ÌƒCï¿½ï¿½ï¿½fï¿½bï¿½Nï¿½Xï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½^ï¿½Cï¿½ï¿½ï¿½Åæ“¾
             int correctBandIndex = bandCol.bandController.ActiveBandIndex;
 
-            // 1. ³‰ğ”»’èiƒ}ƒeƒŠƒAƒ‹‚ğØ‚è‘Ö‚¦‚éj
+            // 1. ï¿½ï¿½ï¿½ğ”»’ï¿½iï¿½}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Ø‚ï¿½Ö‚ï¿½ï¿½ï¿½j
             if (enteredBandIndex == correctBandIndex)
             {
-                // ³‰ğ‚Ìê‡: ƒ}ƒeƒŠƒAƒ‹‚ğ³‰ğF‚ÉØ‚è‘Ö‚¦
-                // sharedMaterial‚Å”äŠr‚µAmaterial‚Å‘ã“ü‚·‚é‚±‚Æ‚ÅAƒCƒ“ƒXƒyƒNƒ^[İ’è‚ªã‘‚«‚³‚ê‚é
+                // ï¿½ï¿½ï¿½ï¿½ï¿½Ìê‡: ï¿½}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ğ³‰ï¿½Fï¿½ÉØ‚ï¿½Ö‚ï¿½
+                // sharedMaterialï¿½Å”ï¿½rï¿½ï¿½ï¿½Amaterialï¿½Å‘ï¿½ï¿½ï¿½ï¿½ï¿½é‚±ï¿½Æ‚ÅAï¿½Cï¿½ï¿½ï¿½Xï¿½yï¿½Nï¿½^ï¿½[ï¿½İ’è‚ªï¿½ã‘ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 if (cubeRenderer.sharedMaterial != correctMaterial)
                 {
                     cubeRenderer.material = correctMaterial;
                 }
+
+                if (gameManager != null)
+                {
+                    float scoreToAdd = gameManager.ScoreRatePerSecond * Time.deltaTime;
+                    GameManager.TotalScore += scoreToAdd;
+                    
+                    Debug.Log($"Score Added! Total: {Mathf.RoundToInt(GameManager.TotalScore)}");
+                }
             }
             else
             {
-                // •s³‰ğ‚Ìê‡: ƒ}ƒeƒŠƒAƒ‹‚ğŒ³‚ÌF‚É–ß‚·
+                // Ìê‡:}eAÌFÉ–ß‚
                 if (cubeRenderer.sharedMaterial != defaultMaterial)
                 {
                     cubeRenderer.material = defaultMaterial;
@@ -108,20 +123,20 @@ public class CubeFeedback : MonoBehaviour
 
 
     // ----------------------------------------------------
-    // Cube‚ªƒRƒ‰ƒCƒ_[‚©‚ço‚½‚Æ‚« (‰¹‚ÆF‚ÌƒŠƒZƒbƒg)
+    // Cubeï¿½ï¿½ï¿½Rï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½ï¿½oï¿½ï¿½ï¿½Æ‚ï¿½ (ï¿½ï¿½ï¿½ÆFï¿½Ìƒï¿½ï¿½Zï¿½bï¿½g)
     // ----------------------------------------------------
     void OnTriggerExit(Collider other)
     {
         BandCollider bandCol = other.GetComponent<BandCollider>();
         if (bandCol != null)
         {
-            // ƒRƒ‰ƒCƒ_[‚©‚ço‚½‚çAƒ}ƒeƒŠƒAƒ‹‚ğŒ³‚ÌF‚É–ß‚·
+            // ï¿½Rï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½ï¿½oï¿½ï¿½ï¿½ï¿½Aï¿½}ï¿½eï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌFï¿½É–ß‚ï¿½
             if (cubeRenderer.sharedMaterial != defaultMaterial)
             {
                 cubeRenderer.material = defaultMaterial;
             }
 
-            // ƒRƒ‰ƒCƒ_[‚©‚ço‚½‚ç‰¹‚ğ’â~‚·‚é
+            // ï¿½Rï¿½ï¿½ï¿½Cï¿½_ï¿½[ï¿½ï¿½ï¿½ï¿½oï¿½ï¿½ï¿½ç‰¹ï¿½ï¿½ï¿½~ï¿½ï¿½ï¿½ï¿½
             if (audioSource != null && audioSource.isPlaying)
             {
                 audioSource.Stop();

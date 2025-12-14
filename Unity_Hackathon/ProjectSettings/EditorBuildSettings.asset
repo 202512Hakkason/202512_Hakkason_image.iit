@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameScene.unity
     guid: e23875716b0accf4eac160259176d303
+  - enabled: 1
+    path: Assets/Scenes/GameCount.unity
+    guid: cacc08522613bad4dab480e911ee9f02
+  - enabled: 1
+    path: Assets/Scenes/result scene.unity
+    guid: 946e7c9ae99f1467c9f61a12e532d96c
   m_configObjects: {}
