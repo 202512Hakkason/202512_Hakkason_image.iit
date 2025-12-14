@@ -45,7 +45,7 @@ public class MusicPlayer : MonoBehaviour
         if (!float.TryParse(yStr, out float yNorm)) return;
 
         // 0〜1 にクランプ
-        float yNorm_reversed = Mathf.Clamp01(1-yNorm);
+        float yNorm_reversed = 1f - Mathf.Clamp01(yNorm);
 
         // 6分割して音 index を決定
         int noteIndex = Mathf.FloorToInt(yNorm_reversed * 6);
