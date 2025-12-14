@@ -37,32 +37,41 @@ public class MusicPlayer : MonoBehaviour
 
     void Update()
     {
-        if (udpReceiver == null) return;
+		// UDPからのy座標データ取得
+		// だいたい-0.5〜1.5の範囲で来る想定
+		if (udpReceiver == null) return;
+		string yStr = udpReceiver.latestYString;
+        // データが空なら何もしない
+		if (string.IsNullOrEmpty(yStr)) return;
 
-        string yStr = udpReceiver.latestYString;
-        if (string.IsNullOrEmpty(yStr)) return;
+        if (float.TryParse(yStr, out float yNorm))
+		{
+            // YTranslaterで変換
+            float mappedY_reversed = YTranslater.ToMappedYReversed(yNorm);
 
-        if (!float.TryParse(yStr, out float yNorm)) return;
+            // mappedY（-6〜6）を6分割して音 index を決定
+            // 1区画の大きさを計算
+            Vector2 worldYRange = new Vector2(-6f, 6f);
+            float segmentSize = (worldYRange.y - worldYRange.x) / 6f;
+            // mappedYからworldYRange.xを引き、どれだけ上にあるかを求め
+            // それをsegmentSizeで割ることで、どの区画（0〜5）にいるかを計算
+            int noteIndex = Mathf.FloorToInt((mappedY_reversed - worldYRange.x) / segmentSize);
+            // 範囲外をクランプ
+            noteIndex = Mathf.Clamp(noteIndex, 0, 5);
 
-        // 0〜1 にクランプ
-        float yNorm_reversed = 1f - Mathf.Clamp01(yNorm);
-
-        // 6分割して音 index を決定
-        int noteIndex = Mathf.FloorToInt(yNorm_reversed * 6);
-        noteIndex = Mathf.Clamp(noteIndex, 0, 5);
-
-        // 音が変わったときだけ処理
-        if (noteIndex != currentNoteIndex)
-        {
-            // 前の音を止める
-            if (currentNoteIndex >= 0)
+            // 音が変わったときだけ処理
+            if (noteIndex != currentNoteIndex)
             {
-                audioSources[currentNoteIndex].Stop();
-            }
+                // 前の音を止める
+                if (currentNoteIndex >= 0)
+                {
+                    audioSources[currentNoteIndex].Stop();
+                }
 
-            // 新しい音を鳴らす
-            audioSources[noteIndex].Play();
-            currentNoteIndex = noteIndex;
+                // 新しい音を鳴らす
+                audioSources[noteIndex].Play();
+                currentNoteIndex = noteIndex;
+            }
         }
     }
 }
